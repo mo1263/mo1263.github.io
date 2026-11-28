@@ -82,8 +82,8 @@ export function Contact() {
                 <CopyEmail />
               </div>
               <div className="border-b border-line py-5">
-                <dt className="eyebrow">Anschrift</dt>
-                <dd className="mt-1">Sonnhalde 16a, 79664 Wehr</dd>
+                <dt className="eyebrow">Standort</dt>
+                <dd className="mt-1">Wehr (Baden) &amp; Konstanz</dd>
               </div>
               <div className="border-b border-line py-5">
                 <dt className="eyebrow">Instagram</dt>
@@ -162,7 +162,7 @@ export function Footer() {
           <details id="datenschutz" className="group border-y border-line py-4">
             <summary className="flex cursor-pointer list-none items-center justify-between font-display font-semibold">Datenschutzerklärung <span className="transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
             <div className="mt-4 grid max-w-[46rem] gap-3 leading-relaxed text-mute-ink">
-              <p><strong className="text-ink">Verantwortlicher:</strong> Moritz Schubach, Sonnhalde 16a, 79664 Wehr, {EMAIL}.</p>
+              <p><strong className="text-ink">Verantwortlicher:</strong> Moritz Schubach, Anschrift siehe Impressum, {EMAIL}.</p>
               <p><strong className="text-ink">Hosting und Server-Logfiles:</strong> Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und den Browser, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übertragen werden. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Wie lange GitHub diese Daten speichert, regelt GitHub in seiner Datenschutzerklärung: <a className="underline" href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">docs.github.com</a>.</p>
               <p><strong className="text-ink">Kontakt per E-Mail und Anfrageformular:</strong> Das Anfrageformular speichert und versendet keine Daten. Es erstellt lediglich eine E-Mail in Ihrem eigenen Mailprogramm, die Sie selbst abschicken. Wenn Sie mir schreiben, verarbeite ich Ihre Angaben nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO), und lösche sie, sobald sie nicht mehr gebraucht werden und keine Aufbewahrungspflichten bestehen.</p>
               <p><strong className="text-ink">Keine Cookies, kein Tracking:</strong> Diese Website setzt keine Cookies und nutzt keine Analyse-Dienste. Schriftarten und Bilder werden vom eigenen Server geladen, es werden keine Inhalte von Drittanbietern eingebunden.</p>
