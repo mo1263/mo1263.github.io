@@ -82,10 +82,6 @@ export function Contact() {
                 <CopyEmail />
               </div>
               <div className="border-b border-line py-5">
-                <dt className="eyebrow">Standort</dt>
-                <dd className="mt-1">Wehr (Baden) &amp; Konstanz</dd>
-              </div>
-              <div className="border-b border-line py-5">
                 <dt className="eyebrow">Instagram</dt>
                 <dd className="mt-1 text-mute-ink">Profil folgt in Kürze</dd>
               </div>
