@@ -137,7 +137,7 @@ export function About() {
             </Reveal>
             <Reveal delay={0.05}>
               <p className="text-mute-ink">
-                Ich bin Mo, komme aus Wehr in Baden und studiere Maschinenbau in Konstanz. Im Studium lerne ich, Dinge so zu planen, dass sie halten. Genauso gehe ich an Websites heran: erst klären, was die Seite leisten soll, dann sauber bauen und testen.
+                Ich bin Moritz, komme aus Wehr in Baden und studiere Maschinenbau in Konstanz. Im Studium lerne ich, Dinge so zu planen, dass sie halten. Genauso gehe ich an Websites heran: erst klären, was die Seite leisten soll, dann sauber bauen und testen.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
