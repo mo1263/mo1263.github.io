@@ -81,10 +81,6 @@ export function Contact() {
                 </div>
                 <CopyEmail />
               </div>
-              <div className="border-b border-line py-5">
-                <dt className="eyebrow">Instagram</dt>
-                <dd className="mt-1 text-mute-ink">Profil folgt in Kürze</dd>
-              </div>
             </dl>
           </Reveal>
         </div>
@@ -138,7 +134,6 @@ export function Footer() {
             <p className="eyebrow">Kontakt</p>
             <ul className="mt-3 grid gap-1.5">
               <li className="break-all">{EMAIL}</li>
-              <li className="text-mute-ink">Instagram folgt in Kürze</li>
               <li><a className="uline" href="#impressum" onClick={() => { const d = document.getElementById('impressum') as HTMLDetailsElement | null; if (d) d.open = true }}>Impressum</a> · <a className="uline" href="#datenschutz" onClick={() => { const d = document.getElementById('datenschutz') as HTMLDetailsElement | null; if (d) d.open = true }}>Datenschutz</a></li>
             </ul>
           </div>
