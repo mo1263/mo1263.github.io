@@ -1,7 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { AtelierSite, AurelleSite, SundayMobile } from './mockups/sites'
+import { AurelleSite, SundayMobile } from './mockups/sites'
 import { BrowserFrame, PhoneFrame, Screen } from './ui'
+import rsvDesktop from '../assets/shots/rsv-live.jpg'
 import { SHOW_PRICES } from '../config'
 
 const ease = [0.22, 0.61, 0.36, 1] as const
@@ -66,7 +67,7 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-olive opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-olive" />
             </span>
-            {SHOW_PRICES ? 'Verfügbar für neue Projekte · 2 Plätze zum Einführungspreis' : 'Offen für Austausch und neue Ideen'}
+            {SHOW_PRICES ? 'Verfügbar für neue Projekte · 2 Plätze zum Einführungspreis' : 'Nimmt neue Projekte an · Antwort innerhalb von 2 Werktagen'}
           </motion.p>
         </div>
 
@@ -74,8 +75,8 @@ export default function Hero() {
         <div className="relative lg:col-span-8" aria-hidden="true">
           <div className="relative mx-auto aspect-[16/11.5] w-full max-w-[52rem]">
             <motion.div style={{ y: yBack }} className="absolute right-0 top-0 w-[62%]" {...fade(0.55)}>
-              <BrowserFrame url="ateliernord.de" className="aspect-[16/11]">
-                <Screen width={1280}><AtelierSite /></Screen>
+              <BrowserFrame url="rsv-oeflingen.de" className="aspect-[16/11]">
+                <Screen width={1280}><img src={rsvDesktop} width={1280} alt="" className="block w-full" /></Screen>
               </BrowserFrame>
             </motion.div>
             <motion.div style={{ y: yFront }} className="absolute bottom-[4%] left-[6%] w-[64%]" {...fade(0.7)}>
@@ -87,7 +88,7 @@ export default function Hero() {
               <PhoneFrame><Screen width={390}><SundayMobile /></Screen></PhoneFrame>
             </motion.div>
           </div>
-          <p className="mt-16 text-right text-[0.78rem] tracking-wide text-mute-ink md:mt-20">Konzeptdesigns: Aurelle, Atelier Nord, Sunday</p>
+          <p className="mt-16 text-right text-[0.78rem] tracking-wide text-mute-ink md:mt-20">Kundenprojekt RSV Öflingen (live) · Konzeptdesigns Aurelle und Sunday</p>
         </div>
       </div>
 
