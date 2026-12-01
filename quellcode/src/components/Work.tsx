@@ -1,6 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { AtelierSite, AurelleSite, FormSite, RsvSite, SundayMobile, SundaySite } from './mockups/sites'
+import { AtelierSite, AurelleSite, FormSite, SundayMobile, SundaySite } from './mockups/sites'
+import rsvDesktop from '../assets/shots/rsv-live.jpg'
+import rsvMobile from '../assets/shots/rsv-live-mobile.jpg'
 import { BrowserFrame, PhoneFrame, Reveal, Screen, SectionHead } from './ui'
 import { RezepteMobile, RezepteSite } from './mockups/rezepte'
 
@@ -21,6 +23,55 @@ type Project = {
 }
 
 const PROJECTS: Project[] = [
+  {
+    id: 'rsv', name: 'RSV „Wehra“ Öflingen', industry: 'Sportverein · Radball', tag: 'Kundenprojekt · Live', real: true, url: 'rsv-oeflingen.de',
+    text: 'Die neue Website des Radballvereins aus Wehr-Öflingen ist online: Der nächste Spieltag steht automatisch auf der Startseite, dazu alle Spieltage der Saison, Mannschaften, Nachwuchs und Probetraining, eine Seite für Sponsoren sowie Impressum und Datenschutz.',
+    link: { href: 'https://www.rsv-oeflingen.de/', label: 'Website ansehen' },
+    plate: '#E2E6EA', span: 'lg:col-span-12', aspect: 'aspect-[4/3] md:aspect-[16/8] lg:aspect-[21/9]',
+    preview: (h) => (
+      <>
+        <div className="absolute inset-[8%_22%_0_5%] md:inset-[9%_30%_0_8%]">
+          <BrowserFrame url="rsv-oeflingen.de" className="h-full rounded-b-none"><Screen width={1280} scrolled={h ? 0.12 : 0}><img src={rsvDesktop} width={1280} alt="" className="block w-full" /></Screen></BrowserFrame>
+        </div>
+        <div className={`absolute right-[5%] top-[14%] w-[24%] transition-transform duration-[1.4s] ease-soft md:right-[9%] md:w-[17%] ${h ? '-translate-y-[4%]' : 'translate-y-[2%]'}`}>
+          <PhoneFrame><Screen width={390} scrolled={h ? 0.15 : 0}><img src={rsvMobile} width={390} alt="" className="block w-full" /></Screen></PhoneFrame>
+        </div>
+      </>
+    ),
+    full: (
+      <div className="grid gap-10">
+        <BrowserFrame url="rsv-oeflingen.de"><img src={rsvDesktop} alt="Startseite von rsv-oeflingen.de am Computer" className="block w-full" /></BrowserFrame>
+        <div className="mx-auto w-full max-w-[22rem]">
+          <PhoneFrame><Screen width={390}><img src={rsvMobile} width={390} alt="Startseite von rsv-oeflingen.de auf dem Handy" className="block w-full" /></Screen></PhoneFrame>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'rezepte', name: 'Rezepte', industry: 'Web-App · Kochen & Planen', tag: 'Eigenes Projekt · Web-App', real: true, url: 'rezeptapp-blue.vercel.app',
+    text: 'Meine eigene Rezept-App: Rezepte von Webseiten, aus Text oder per Scan importieren, nach vorhandenen Zutaten suchen, Wochenplan mit automatischer Einkaufsliste, Kochmodus und Portionsrechner.',
+    link: { href: 'https://rezeptapp-blue.vercel.app/', label: 'App öffnen', note: 'privat, mit Passwort' },
+    plate: '#23221F', span: 'lg:col-span-12', aspect: 'aspect-[4/3] md:aspect-[16/8] lg:aspect-[21/9]',
+    preview: (h) => (
+      <>
+        <div className="absolute inset-[8%_22%_0_5%] md:inset-[9%_30%_0_8%]">
+          <BrowserFrame dark url="rezeptapp-blue.vercel.app" className="h-full rounded-b-none"><Screen width={1280} scrolled={h ? 0.35 : 0}><RezepteSite /></Screen></BrowserFrame>
+        </div>
+        <div className={`absolute right-[5%] top-[14%] w-[24%] transition-transform duration-[1.4s] ease-soft md:right-[9%] md:w-[17%] ${h ? '-translate-y-[4%]' : 'translate-y-[2%]'}`}>
+          <PhoneFrame><Screen width={390}><RezepteMobile page={1} /></Screen></PhoneFrame>
+        </div>
+      </>
+    ),
+    full: (
+      <div className="grid gap-10">
+        <FullDesktop url="rezeptapp-blue.vercel.app"><RezepteSite /></FullDesktop>
+        <div className="mx-auto flex w-full max-w-[44rem] justify-center gap-6">
+          <PhoneFrame className="w-1/2"><Screen width={390}><RezepteMobile /></Screen></PhoneFrame>
+          <PhoneFrame className="w-1/2"><Screen width={390}><RezepteMobile page={1} /></Screen></PhoneFrame>
+        </div>
+      </div>
+    ),
+  },
   {
     id: 'aurelle', name: 'Aurelle', industry: 'Hautpflege & Beauty', tag: 'Konzeptdesign', url: 'aurelle.de',
     text: 'Ein ruhiger Onlineshop für eine Naturkosmetik-Marke. Warme Beigetöne, Serifen-Akzente und viel Raum für das Produkt.',
@@ -53,17 +104,6 @@ const PROJECTS: Project[] = [
     ),
   },
   {
-    id: 'form', name: 'FORM', industry: 'Fitness & Personal Training', tag: 'Konzeptdesign', url: 'form-training.de',
-    text: 'Kraftvolle Bildsprache und ein klarer Weg zum Probetraining. Jede Sektion führt zur Buchung, ohne laut zu werden.',
-    plate: '#E1E1DA', span: 'lg:col-span-12', aspect: 'aspect-[4/3] md:aspect-[16/8] lg:aspect-[21/9]',
-    preview: (h) => (
-      <div className="absolute inset-[7%_6%_0_6%] md:inset-[8%_14%_0_14%]">
-        <BrowserFrame url="form-training.de" className="h-full rounded-b-none"><Screen width={1280} scrolled={h ? 0.5 : 0}><FormSite /></Screen></BrowserFrame>
-      </div>
-    ),
-    full: <FullDesktop url="form-training.de"><FormSite /></FullDesktop>,
-  },
-  {
     id: 'atelier', name: 'Atelier Nord', industry: 'Architektur & Innenarchitektur', tag: 'Konzeptdesign', url: 'ateliernord.de',
     text: 'Ultraminimal: großformatige Bilder, ein strenges Raster und eine Typografie, die sich zurücknimmt, damit die Räume sprechen.',
     plate: '#ECEBE6', span: 'lg:col-span-5', aspect: 'aspect-[4/5]',
@@ -75,40 +115,15 @@ const PROJECTS: Project[] = [
     full: <FullDesktop url="ateliernord.de"><AtelierSite /></FullDesktop>,
   },
   {
-    id: 'rsv', name: 'RSV „Wehra“ Öflingen', industry: 'Sportverein · Radball', tag: 'Kundenprojekt · in Vorbereitung', real: true, url: 'rsv-oeflingen.de',
-    text: 'Neue Website für den Radballverein aus Wehr-Öflingen: Trainingszeiten, filterbarer Spielplan, Vereinschronik, Kontakt mit Anfahrt sowie Impressum und Datenschutz.',
-    plate: '#E2E6EA', span: 'lg:col-span-7 lg:mt-40', aspect: 'aspect-[5/4]',
+    id: 'form', name: 'FORM', industry: 'Fitness & Personal Training', tag: 'Konzeptdesign', url: 'form-training.de',
+    text: 'Kraftvolle Bildsprache und ein klarer Weg zum Probetraining. Jede Sektion führt zur Buchung, ohne laut zu werden.',
+    plate: '#E1E1DA', span: 'lg:col-span-7 lg:mt-40', aspect: 'aspect-[5/4]',
     preview: (h) => (
       <div className="absolute inset-[7%_7%_0_7%]">
-        <BrowserFrame url="rsv-oeflingen.de" className="h-full rounded-b-none"><Screen width={1280} scrolled={h ? 0.45 : 0}><RsvSite /></Screen></BrowserFrame>
+        <BrowserFrame url="form-training.de" className="h-full rounded-b-none"><Screen width={1280} scrolled={h ? 0.5 : 0}><FormSite /></Screen></BrowserFrame>
       </div>
     ),
-    full: <FullDesktop url="rsv-oeflingen.de"><RsvSite /></FullDesktop>,
-  },
-  {
-    id: 'rezepte', name: 'Rezepte', industry: 'Web-App · Kochen & Planen', tag: 'Eigenes Projekt · Web-App', real: true, url: 'rezeptapp-blue.vercel.app',
-    text: 'Meine eigene Rezept-App: Rezepte von Webseiten, aus Text oder per Scan importieren, nach vorhandenen Zutaten suchen, Wochenplan mit automatischer Einkaufsliste, Kochmodus und Portionsrechner.',
-    link: { href: 'https://rezeptapp-blue.vercel.app/', label: 'App öffnen', note: 'privat, mit Passwort' },
-    plate: '#23221F', span: 'lg:col-span-12', aspect: 'aspect-[4/3] md:aspect-[16/8] lg:aspect-[21/9]',
-    preview: (h) => (
-      <>
-        <div className="absolute inset-[8%_22%_0_5%] md:inset-[9%_30%_0_8%]">
-          <BrowserFrame dark url="rezeptapp-blue.vercel.app" className="h-full rounded-b-none"><Screen width={1280} scrolled={h ? 0.35 : 0}><RezepteSite /></Screen></BrowserFrame>
-        </div>
-        <div className={`absolute right-[5%] top-[14%] w-[24%] transition-transform duration-[1.4s] ease-soft md:right-[9%] md:w-[17%] ${h ? '-translate-y-[4%]' : 'translate-y-[2%]'}`}>
-          <PhoneFrame><Screen width={390}><RezepteMobile page={1} /></Screen></PhoneFrame>
-        </div>
-      </>
-    ),
-    full: (
-      <div className="grid gap-10">
-        <FullDesktop url="rezeptapp-blue.vercel.app"><RezepteSite /></FullDesktop>
-        <div className="mx-auto flex w-full max-w-[44rem] justify-center gap-6">
-          <PhoneFrame className="w-1/2"><Screen width={390}><RezepteMobile /></Screen></PhoneFrame>
-          <PhoneFrame className="w-1/2"><Screen width={390}><RezepteMobile page={1} /></Screen></PhoneFrame>
-        </div>
-      </div>
-    ),
+    full: <FullDesktop url="form-training.de"><FormSite /></FullDesktop>,
   },
 ]
 
@@ -230,7 +245,7 @@ function Modal({ p, onClose }: { p: Project; onClose: () => void }) {
         <p className="mb-8 max-w-[40rem] text-lg leading-relaxed text-mute-ink">{p.text}</p>
         {p.full}
         <p className="mt-8 text-[0.85rem] text-mute-ink">
-          {p.id === 'rezepte' ? 'Nachgebaute Ansicht der App. Die Bilder sind Illustrationen, die App selbst ist privat und mit einem Passwort geschützt.' : p.real ? 'Entwurf der Startseite. Die Website ist noch nicht online.' : 'Fiktives Konzeptprojekt zur Veranschaulichung. Marke, Texte und Bilder sind frei erfunden.'}
+          {p.id === 'rezepte' ? 'Nachgebaute Ansicht der App. Die Bilder sind Illustrationen, die App selbst ist privat und mit einem Passwort geschützt.' : p.real ? 'Screenshots der Startseite, wie sie online ist (Dezember 2026).' : 'Fiktives Konzeptprojekt zur Veranschaulichung. Marke, Texte und Bilder sind frei erfunden.'}
         </p>
       </motion.div>
     </motion.div>
